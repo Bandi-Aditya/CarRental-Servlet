@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Manager - DriveEasy</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 70px;
+
+            background: #ffffff;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .admin-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-label {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .logout-btn {
+            padding: 9px 16px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 7px;
+
+            background: #ffffff;
+
+            color: #374151;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #111827;
+            color: #ffffff;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .container {
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 55px 25px;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+
+            color: #111827;
+
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #6b7280;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= ADD CAR ================= */
+
+        .add-car-section {
+            background: #111827;
+
+            border-radius: 16px;
+
+            padding: 35px 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 40px;
+
+            gap: 30px;
+        }
+
+        .add-car-text h2 {
+            color: #ffffff;
+
+            font-size: 24px;
+
+            margin-bottom: 10px;
+        }
+
+        .add-car-text p {
+            color: #d1d5db;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+        .add-car-btn {
+            background: #2563eb;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            padding: 13px 22px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            transition: 0.3s;
+        }
+
+        .add-car-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* ================= SECTION ================= */
+
+        .section-title {
+            font-size: 21px;
+
+            color: #111827;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================= OPERATIONS ================= */
+
+        .operations {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .operation-card {
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+
+            padding: 28px;
+
+            transition: 0.3s;
+        }
+
+        .operation-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        .operation-icon {
+            width: 50px;
+            height: 50px;
+
+            background: #eff6ff;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 24px;
+
+            margin-bottom: 18px;
+        }
+
+        .operation-card h3 {
+            font-size: 18px;
+
+            margin-bottom: 9px;
+
+            color: #111827;
+        }
+
+        .operation-card p {
+            color: #6b7280;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 20px;
+        }
+
+        .operation-btn {
+            display: inline-block;
+
+            padding: 9px 15px;
+
+            border-radius: 7px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+        }
+
+        .operation-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* ================= INFO ================= */
+
+        .info-box {
+            margin-top: 40px;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+
+            margin-bottom: 8px;
+
+            color: #111827;
+        }
+
+        .info-box p {
+            font-size: 13px;
+
+            color: #6b7280;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 800px) {
+
+            .operations {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .add-car-section {
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .admin-label {
+                display: none;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .operations {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Drive<span>Easy</span>
+        </div>
+
+
+        <div class="admin-section">
+
+            <span class="admin-label">
+                Car Manager
+            </span>
+
+            <a href="AdminLogout" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <h1>
+                Car Management
+            </h1>
+
+            <p>
+                Add and manage vehicles available for the
+                DriveEasy car rental platform.
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= ADD CAR BANNER ================= -->
+
+        <section class="add-car-section">
+
+            <div class="add-car-text">
+
+                <h2>
+                    Add a New Car
+                </h2>
+
+                <p>
+                    Add a vehicle to the rental fleet by entering
+                    its basic information, pricing and availability.
+                </p>
+
+            </div>
+
+
+            <a href="addCar.html" class="add-car-btn">
+                + Add New Car
+            </a>
+
+        </section>
+
+
+
+        <!-- ================= OPERATIONS ================= -->
+
+        <h2 class="section-title">
+            Car Operations
+        </h2>
+
+
+        <div class="operations">
+
+
+            <!-- VIEW CARS -->
+
+            <div class="operation-card">
+
+                <div class="operation-icon">
+                    🚗
+                </div>
+
+                <h3>
+                    View Cars
+                </h3>
+
+                <p>
+                    View all cars that have been added
+                    to the rental fleet.
+                </p>
+
+                <a href="manageCars.html" class="operation-btn">
+                    View Cars
+                </a>
+
+            </div>
+
+
+
+            <!-- UPDATE CAR -->
+
+            <div class="operation-card">
+
+                <div class="operation-icon">
+                    ✏️
+                </div>
+
+                <h3>
+                    Update Car
+                </h3>
+
+                <p>
+                    Update the details, pricing or
+                    availability of an existing car.
+                </p>
+
+                <a href="manageCars.html" class="operation-btn">
+                    Update Cars
+                </a>
+
+            </div>
+
+
+
+            <!-- BOOKINGS MANAGEMENT -->
+
+            <div class="operation-card">
+
+                <div class="operation-icon">
+                    📋
+                </div>
+
+                <h3>
+                    Customer Bookings
+                </h3>
+
+                <p>
+                    View and monitor all car rental
+                    bookings placed by customers.
+                </p>
+
+                <a href="adminBookings.html" class="operation-btn">
+                    View Bookings
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= INFORMATION ================= -->
+
+        <div class="info-box">
+
+            <h3>
+                Car Manager
+            </h3>
+
+            <p>
+                This section is used only for managing the
+                vehicles in the DriveEasy rental system.
+                Rental bookings and customer management are
+                handled separately.
+            </p>
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Fleet - DriveEasy Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            background: #ffffff;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #111827;
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header-section h1 {
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .add-car-btn {
+            background: #2563eb;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .search-bar {
+            margin-bottom: 25px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        /* TABLE */
+        .table-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #f9fafb;
+            padding: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #6b7280;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #f3f4f6;
+            color: #374151;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-select {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .update-btn {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .update-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            Drive<span>Easy</span>
+        </div>
+        <div class="nav-right">
+            <a href="Adminhome.html" class="nav-link">← Dashboard</a>
+            <a href="adminBookings.html" class="nav-link">All Bookings</a>
+            <a href="AdminLogout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="header-section">
+            <h1>Manage Vehicle Fleet</h1>
+            <a href="addCar.html" class="add-car-btn">+ Add New Car</a>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search by brand, model, registration or car type..." onkeyup="filterFleet()">
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Registration</th>
+                        <th>Vehicle</th>
+                        <th>Type & Fuel</th>
+                        <th>Price/Day</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="fleetTableBody">
+                    <tr><td colspan="6" class="no-data">Loading fleet data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        let fleetData = [];
+
+        window.addEventListener('DOMContentLoaded', loadFleet);
+
+        function loadFleet() {
+            fetch('GetCars')
+                .then(res => res.json())
+                .then(data => {
+                    fleetData = data;
+                    renderFleet(fleetData);
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById('fleetTableBody').innerHTML = '<tr><td colspan="6" class="no-data">Failed to load fleet.</td></tr>';
+                });
+        }
+
+        function renderFleet(cars) {
+            const tbody = document.getElementById('fleetTableBody');
+            if (!cars || cars.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">No cars found in fleet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = cars.map(c => `
+                <tr>
+                    <td><strong>${c.registration}</strong></td>
+                    <td>
+                        <strong>${c.car} ${c.caModel}</strong>
+                        <div style="font-size:12px; color:#6b7280;">Year: ${c.year || 2025} | ${c.seats || 5} Seats</div>
+                    </td>
+                    <td>${c.carType || 'N/A'} • ${c.fuelType || 'N/A'}</td>
+                    <td>
+                        <input type="number" value="${c.price || 2000}" id="price_${c.registration}" style="width:80px; padding:4px; border:1px solid #d1d5db; border-radius:4px;">
+                    </td>
+                    <td>
+                        <select class="status-select" id="status_${c.registration}">
+                            <option value="Available" ${c.availability === 'Available' ? 'selected' : ''}>Available</option>
+                            <option value="Booked" ${c.availability === 'Booked' ? 'selected' : ''}>Booked</option>
+                            <option value="Unavailable" ${c.availability === 'Unavailable' ? 'selected' : ''}>Unavailable</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="action-btn update-btn" onclick="updateCar('${c.registration}')">Save</button>
+                        <button class="action-btn delete-btn" onclick="deleteCar('${c.registration}')">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterFleet() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = fleetData.filter(c => 
+                (c.car + " " + c.caModel + " " + c.registration + " " + c.carType).toLowerCase().includes(query)
+            );
+            renderFleet(filtered);
+        }
+
+        function updateCar(registration) {
+            const price = document.getElementById('price_' + registration).value;
+            const availability = document.getElementById('status_' + registration).value;
+
+            const params = new URLSearchParams();
+            params.append('registration', registration);
+            params.append('price', price);
+            params.append('availability', availability);
+
+            fetch('UpdateCar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Car updated successfully.');
+                    loadFleet();
+                } else {
+                    alert('Update failed: ' + data.message);
+                }
+            });
+        }
+
+        function deleteCar(registration) {
+            if (!confirm('Are you sure you want to delete car ' + registration + '?')) return;
+
+            const params = new URLSearchParams();
+            params.append('registration', registration);
+
+            fetch('DeleteCar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Car removed from fleet.');
+                    loadFleet();
+                } else {
+                    alert('Delete failed: ' + data.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

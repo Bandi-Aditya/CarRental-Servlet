@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Car - DriveEasy</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 45px 20px;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+
+        /* ================= FORM CARD ================= */
+
+        .form-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 35px;
+
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+
+        /* ================= SECTION TITLE ================= */
+
+        .section-title {
+            font-size: 18px;
+            color: #111827;
+
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+
+        /* ================= FORM GRID ================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+
+        /* ================= FORM GROUP ================= */
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* ================= INPUTS ================= */
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 12px 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 7px;
+
+            background: #ffffff;
+
+            color: #111827;
+
+            font-size: 14px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+
+        /* ================= IMAGE ================= */
+
+        .image-note {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+
+        /* ================= BUTTONS ================= */
+
+        .button-container {
+
+            grid-column: span 2;
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 12px;
+
+            margin-top: 15px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .cancel-btn {
+
+            padding: 12px 22px;
+
+            border-radius: 7px;
+
+            border: 1px solid #d1d5db;
+
+            background: #ffffff;
+
+            color: #374151;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .cancel-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .submit-btn {
+
+            padding: 12px 25px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 650px) {
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width,
+            .button-container {
+                grid-column: span 1;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .cancel-btn,
+            .submit-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Drive<span>Easy</span>
+        </div>
+
+        <a href="adminHome.html" class="back-btn">
+            ← Back to Car Management
+        </a>
+
+    </nav>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+
+        <div class="page-header">
+
+            <h1>
+                Add New Car
+            </h1>
+
+            <p>
+                Enter the details of the vehicle you want to
+                add to the rental fleet.
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= FORM ================= -->
+
+        <div class="form-card">
+
+            <form action="AddCar" method="get">
+
+
+                <!-- VEHICLE INFORMATION -->
+
+                <h2 class="section-title">
+                    Vehicle Information
+                </h2>
+
+
+                <div class="form-grid">
+
+
+                    <!-- BRAND -->
+
+                    <div class="form-group">
+
+                        <label for="brand">
+                            Car Brand
+                        </label>
+
+                        <input
+                            type="text"
+                            id="brand"
+                            name="brand"
+                            placeholder="Example: Toyota"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- MODEL -->
+
+                    <div class="form-group">
+
+                        <label for="model">
+                            Car Model
+                        </label>
+
+                        <input
+                            type="text"
+                            id="model"
+                            name="model"
+                            placeholder="Example: Fortuner"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- YEAR -->
+
+                    <div class="form-group">
+
+                        <label for="year">
+                            Manufacturing Year
+                        </label>
+
+                        <input
+                            type="number"
+                            id="year"
+                            name="year"
+                            placeholder="Example: 2025"
+                            min="1900"
+                            max="2030"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- REGISTRATION NUMBER -->
+
+                    <div class="form-group">
+
+                        <label for="registrationNumber">
+                            Registration Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrationNumber"
+                            name="registrationNumber"
+                            placeholder="Example: TS09AB1234"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CAR TYPE -->
+
+                    <div class="form-group">
+
+                        <label for="carType">
+                            Car Type
+                        </label>
+
+                        <select
+                            id="carType"
+                            name="carType"
+             
+                            >
+
+                            <option value="">
+                                Select car type
+                            </option>
+
+                            <option value="Hatchback">
+                                Hatchback
+                            </option>
+
+                            <option value="Sedan">
+                                Sedan
+                            </option>
+
+                            <option value="SUV">
+                                SUV
+                            </option>
+
+                            <option value="MUV">
+                                MUV
+                            </option>
+
+                            <option value="Luxury">
+                                Luxury
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FUEL TYPE -->
+
+                    <div class="form-group">
+
+                        <label for="fuelType">
+                            Fuel Type
+                        </label>
+
+                        <select
+                            id="fuelType"
+                            name="fuelType"
+                            >
+
+                            <option value="">
+                                Select fuel type
+                            </option>
+
+                            <option value="Petrol">
+                                Petrol
+                            </option>
+
+                            <option value="Diesel">
+                                Diesel
+                            </option>
+
+                            <option value="Electric">
+                                Electric
+                            </option>
+
+                            <option value="Hybrid">
+                                Hybrid
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TRANSMISSION -->
+
+                    <div class="form-group">
+
+                        <label for="transmission">
+                            Transmission
+                        </label>
+
+                        <select
+                            id="transmission"
+                            name="transmission"
+                            >
+
+                            <option value="">
+                                Select transmission
+                            </option>
+
+                            <option value="Manual">
+                                Manual
+                            </option>
+
+                            <option value="Automatic">
+                                Automatic
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- SEATS -->
+
+                    <div class="form-group">
+
+                        <label for="seats">
+                            Number of Seats
+                        </label>
+
+                        <input
+                            type="number"
+                            id="seats"
+                            name="seats"
+                            placeholder="Example: 5"
+                            min="1"
+                            max="20"
+                            
+                        >
+
+                    </div>
+
+
+                    <!-- RENTAL INFORMATION -->
+
+                    <h2 class="section-title full-width">
+                        Rental Information
+                    </h2>
+
+
+                    <!-- PRICE -->
+
+                    <div class="form-group">
+
+                        <label for="price">
+                            Rental Price Per Day (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="price"
+                            name="price"
+                            placeholder="Example: 2500"
+                            min="0"
+                            step="0.01"
+                            
+                        >
+
+                    </div>
+
+
+                    <!-- AVAILABILITY -->
+
+                    <div class="form-group">
+
+                        <label for="availability">
+                            Availability
+                        </label>
+
+                        <select
+                            id="availability"
+                            name="availability"
+                            >
+
+                            <option value="Available">
+                                Available
+                            </option>
+
+                            <option value="Unavailable">
+                                Unavailable
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group full-width">
+
+                        <label for="description">
+                            Car Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Enter a short description of the car..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- CAR IMAGE -->
+
+                    <div class="form-group full-width">
+
+                        <label for="carImage">
+                            Car Image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="carImage"
+                            name="carImage"
+                            accept="image/*"
+                        >
+
+                        <span class="image-note">
+                            Upload an image of the car.
+                        </span>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="button-container">
+
+                        <a
+                            href="adminHome.html"
+                            class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="submit-btn">
+                            Add Car
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

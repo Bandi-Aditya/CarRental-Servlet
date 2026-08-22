@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Controller Master Portal - DriveEasy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 70px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #6366f1;
+        }
+
+        .role-tag {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #6366f1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            color: #ffffff;
+            background: #334155;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            border: 1px solid #ef4444;
+            border-radius: 7px;
+            background: transparent;
+            color: #fca5a5;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 22px;
+            border-radius: 14px;
+        }
+
+        .stat-card h3 {
+            font-size: 13px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .section-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            color: #ffffff;
+        }
+
+        .action-btn-primary {
+            background: #6366f1;
+            color: white;
+            padding: 9px 18px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .action-btn-primary:hover {
+            background: #4f46e5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #0f172a;
+            padding: 14px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            border-bottom: 1px solid #334155;
+        }
+
+        td {
+            padding: 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-verified { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+        .status-pending { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+        .status-rejected { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+
+        .tbl-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .btn-green { background: #10b981; color: white; }
+        .btn-red { background: #ef4444; color: white; }
+        .btn-gray { background: #475569; color: white; }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top:0; left:0; right:0; bottom:0;
+            background: rgba(15, 23, 42, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        .modal-card h3 {
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 7px;
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            Drive<span>Easy</span>
+            <span class="role-tag">👑 Super Controller</span>
+        </div>
+
+        <div class="nav-links">
+            <button class="tab-btn active" onclick="switchTab('managersTab', this)">Car Managers</button>
+            <button class="tab-btn" onclick="switchTab('customersTab', this)">Customer Verifications</button>
+            <button class="tab-btn" onclick="switchTab('carsTab', this)">Fleet Certification</button>
+            <button class="tab-btn" onclick="switchTab('bookingsTab', this)">System Bookings</button>
+        </div>
+
+        <a href="SuperControllerLogout" class="logout-btn">Logout Master</a>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container">
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Fleet Vehicles</h3>
+                <div class="value" id="statCars">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Registered Customers</h3>
+                <div class="value" id="statCustomers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Car Managers</h3>
+                <div class="value" id="statManagers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Bookings</h3>
+                <div class="value" id="statBookings">0</div>
+            </div>
+        </div>
+
+        <!-- TAB 1: MANAGERS -->
+        <div id="managersTab" class="tab-content">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Car Managers & Admins</h2>
+                    <button class="action-btn-primary" onclick="openManagerModal()">+ Add Car Manager</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="managersTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: CUSTOMERS -->
+        <div id="customersTab" class="tab-content" style="display: none;">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Customer License & Identity Verification</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>License No.</th>
+                            <th>Verification Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: CARS -->
+        <div id="carsTab" class="tab-content" style="display: none;">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Vehicle Compliance & Certification</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Registration</th>
+                            <th>Vehicle</th>
+                            <th>Rate</th>
+                            <th>Added By</th>
+                            <th>Certification</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="carsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: BOOKINGS -->
+        <div id="bookingsTab" class="tab-content" style="display: none;">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2>Master Booking Audit Log</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Dates</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL ADD MANAGER -->
+    <div class="modal-overlay" id="managerModal">
+        <div class="modal-card">
+            <h3>Add New Car Manager</h3>
+            <form onsubmit="saveManager(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="mgrUser" required>
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="mgrName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="mgrEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="mgrPass" required>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+                    <button type="button" class="tbl-btn btn-gray" onclick="closeManagerModal()">Cancel</button>
+                    <button type="submit" class="action-btn-primary">Create Manager</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let masterData = {};
+
+        window.addEventListener('DOMContentLoaded', loadMasterData);
+
+        function loadMasterData() {
+            fetch('SuperControllerData')
+                .then(res => res.json())
+                .then(data => {
+                    masterData = data;
+                    renderDashboard(data);
+                })
+                .catch(err => console.error("Error loading master data:", err));
+        }
+
+        function renderDashboard(data) {
+            document.getElementById('statCars').innerText = data.cars ? data.cars.length : 0;
+            document.getElementById('statCustomers').innerText = data.customers ? data.customers.length : 0;
+            document.getElementById('statManagers').innerText = data.managers ? data.managers.length : 0;
+            document.getElementById('statBookings').innerText = data.bookings ? data.bookings.length : 0;
+
+            // Render Managers
+            const mgrTbody = document.getElementById('managersTable');
+            mgrTbody.innerHTML = (data.managers || []).map(m => `
+                <tr>
+                    <td><strong>${m.username}</strong></td>
+                    <td>${m.name || 'N/A'}</td>
+                    <td>${m.email || 'N/A'}</td>
+                    <td><span class="status-pill ${m.status === 'ACTIVE' ? 'status-verified' : 'status-rejected'}">${m.status}</span></td>
+                    <td>
+                        ${m.status === 'ACTIVE' ? 
+                            `<button class="tbl-btn btn-red" onclick="verifyEntity('manager', '${m.username}', 'SUSPENDED')">Suspend</button>` :
+                            `<button class="tbl-btn btn-green" onclick="verifyEntity('manager', '${m.username}', 'ACTIVE')">Activate</button>`
+                        }
+                        <button class="tbl-btn btn-gray" onclick="removeManager('${m.username}')">Remove</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Render Customers
+            const custTbody = document.getElementById('customersTable');
+            custTbody.innerHTML = (data.customers || []).map(c => {
+                const status = c.verificationStatus || 'VERIFIED';
+                const pillClass = status === 'VERIFIED' ? 'status-verified' : (status === 'PENDING' ? 'status-pending' : 'status-rejected');
+
+                return `
+                    <tr>
+                        <td><strong>${c.email}</strong></td>
+                        <td>${c.name || 'N/A'}</td>
+                        <td>${c.phone || 'N/A'}</td>
+                        <td><code>${c.licenseNumber || 'N/A'}</code></td>
+                        <td><span class="status-pill ${pillClass}">${status}</span></td>
+                        <td>
+                            <button class="tbl-btn btn-green" onclick="verifyEntity('customer', '${c.email}', 'VERIFIED')">Certify</button>
+                            <button class="tbl-btn btn-red" onclick="verifyEntity('customer', '${c.email}', 'REJECTED')">Reject</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render Cars
+            const carTbody = document.getElementById('carsTable');
+            carTbody.innerHTML = (data.cars || []).map(c => {
+                const status = c.verificationStatus || 'CERTIFIED';
+                const pillClass = status === 'CERTIFIED' ? 'status-verified' : (status === 'PENDING' ? 'status-pending' : 'status-rejected');
+
+                return `
+                    <tr>
+                        <td><strong>${c.registration}</strong></td>
+                        <td>${c.car} ${c.caModel}</td>
+                        <td>₹${c.price}/day</td>
+                        <td>${c.addedBy || 'Fleet Manager'}</td>
+                        <td><span class="status-pill ${pillClass}">${status}</span></td>
+                        <td>
+                            <button class="tbl-btn btn-green" onclick="verifyEntity('car', '${c.registration}', 'CERTIFIED')">Certify</button>
+                            <button class="tbl-btn btn-red" onclick="verifyEntity('car', '${c.registration}', 'SUSPENDED')">Suspend</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render Bookings
+            const bkTbody = document.getElementById('bookingsTable');
+            bkTbody.innerHTML = (data.bookings || []).map(b => `
+                <tr>
+                    <td><strong>#${b.bookingId}</strong></td>
+                    <td>${b.customerName} (${b.customerEmail})</td>
+                    <td>${b.carBrandModel} [${b.carRegistration}]</td>
+                    <td>${b.startDate} to ${b.endDate}</td>
+                    <td>₹${b.totalAmount}</td>
+                    <td><span class="status-pill status-verified">${b.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            btn.classList.add('active');
+        }
+
+        function verifyEntity(target, id, status) {
+            const params = new URLSearchParams();
+            params.append('target', target);
+            params.append('id', id);
+            params.append('status', status);
+
+            fetch('VerifyEntity', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    loadMasterData();
+                } else {
+                    alert('Action failed: ' + data.message);
+                }
+            });
+        }
+
+        function openManagerModal() {
+            document.getElementById('managerModal').style.display = 'flex';
+        }
+
+        function closeManagerModal() {
+            document.getElementById('managerModal').style.display = 'none';
+        }
+
+        function saveManager(event) {
+            event.preventDefault();
+            const params = new URLSearchParams();
+            params.append('action', 'add');
+            params.append('username', document.getElementById('mgrUser').value);
+            params.append('name', document.getElementById('mgrName').value);
+            params.append('email', document.getElementById('mgrEmail').value);
+            params.append('password', document.getElementById('mgrPass').value);
+
+            fetch('ManageManager', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    closeManagerModal();
+                    loadMasterData();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            });
+        }
+
+        function removeManager(username) {
+            if (!confirm('Remove Car Manager ' + username + '?')) return;
+            const params = new URLSearchParams();
+            params.append('action', 'delete');
+            params.append('username', username);
+
+            fetch('ManageManager', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    loadMasterData();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

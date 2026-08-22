@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DriveEasy - Car Rental</title>
+/*  login of admin and customer */
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f7fa;
+            color: #1f2937;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 8%;
+        }
+
+        .hero-container {
+            width: 100%;
+            max-width: 1100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            margin: 0 auto 50px;
+            color: #6b7280;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* ================= ROLE CARDS ================= */
+
+        .role-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .role-card {
+            background: #ffffff;
+            padding: 40px 35px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            transition: 0.3s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .role-card h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #111827;
+        }
+
+        .role-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+            margin-bottom: 25px;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .customer-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .customer-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .admin-btn {
+            background: #111827;
+            color: white;
+        }
+
+        .admin-btn:hover {
+            background: #374151;
+        }
+
+        .controller-btn {
+            background: #6366f1;
+            color: white;
+        }
+
+        .controller-btn:hover {
+            background: #4f46e5;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 5%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .role-container {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Drive<span>Easy</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+        </ul>
+
+    </nav>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <main class="hero">
+
+        <div class="hero-container">
+
+            <h1>
+                Your Journey,<br>
+                <span>Your Car.</span>
+            </h1>
+
+            <p class="hero-description">
+                A simple and reliable car rental platform.
+                Choose your role below to get started.
+            </p>
+
+
+            <!-- ================= ROLE SELECTION ================= -->
+
+            <div class="role-container">
+
+                <!-- CUSTOMER -->
+
+                <div class="role-card">
+
+                    <div class="icon">
+                        🚗
+                    </div>
+
+                    <h2>Customer</h2>
+
+                    <p>
+                        Browse available cars, check rental details
+                        and rent a car for your journey.
+                    </p>
+
+                    <a href="CustomerServlet" class="btn customer-btn">
+                        Continue as Customer
+                    </a>
+
+                </div>
+
+
+                <!-- CAR MANAGER -->
+
+                <div class="role-card">
+
+                    <div class="icon">
+                        ⚙️
+                    </div>
+
+                    <h2>Car Manager</h2>
+
+                    <p>
+                        Manage your rental fleet, add new cars,
+                        update car details and manage availability.
+                    </p>
+
+                    <a href="Adminhome" class="btn admin-btn">
+                        Continue as Manager
+                    </a>
+
+                </div>
+
+
+                <!-- SUPER CONTROLLER -->
+
+                <div class="role-card">
+
+                    <div class="icon">
+                        👑
+                    </div>
+
+                    <h2>Super Controller</h2>
+
+                    <p>
+                        Master platform owner. Verify customers,
+                        certify vehicles, and manage car managers.
+                    </p>
+
+                    <a href="SuperControllerLogin.html" class="btn controller-btn">
+                        Master Controller Portal
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        © 2026 DriveEasy Car Rental. All rights reserved.
+    </footer>
+
+</body>
+</html>

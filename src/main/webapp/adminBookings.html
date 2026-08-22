@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Bookings - DriveEasy Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            background: #ffffff;
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #111827;
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .header-section {
+            margin-bottom: 30px;
+        }
+
+        .header-section h1 {
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .table-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #f9fafb;
+            padding: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #6b7280;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #f3f4f6;
+            color: #374151;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-confirmed { background: #d1fae5; color: #047857; }
+        .status-cancelled { background: #fee2e2; color: #b91c1c; }
+        .status-completed { background: #e0f2fe; color: #0369a1; }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            Drive<span>Easy</span>
+        </div>
+        <div class="nav-right">
+            <a href="Adminhome.html" class="nav-link">← Dashboard</a>
+            <a href="manageCars.html" class="nav-link">Manage Fleet</a>
+            <a href="AdminLogout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="header-section">
+            <h1>Customer Bookings Overview</h1>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Car Details</th>
+                        <th>Rental Period</th>
+                        <th>Amount Paid</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                    <tr><td colspan="6" class="no-data">Loading bookings...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', loadAllBookings);
+
+        function loadAllBookings() {
+            fetch('AdminBookings')
+                .then(res => res.json())
+                .then(bookings => {
+                    const tbody = document.getElementById('bookingsTableBody');
+                    if (!bookings || bookings.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="no-data">No customer bookings found.</td></tr>';
+                        return;
+                    }
+
+                    tbody.innerHTML = bookings.map(b => {
+                        const statusClass = b.status === 'CONFIRMED' ? 'status-confirmed' :
+                                           (b.status === 'CANCELLED' ? 'status-cancelled' : 'status-completed');
+
+                        return `
+                            <tr>
+                                <td><strong>#${b.bookingId}</strong></td>
+                                <td>
+                                    <strong>${b.customerName || 'Customer'}</strong>
+                                    <div style="font-size:12px; color:#6b7280;">${b.customerEmail}</div>
+                                </td>
+                                <td>
+                                    <strong>${b.carBrandModel}</strong>
+                                    <div style="font-size:12px; color:#6b7280;">Reg: ${b.carRegistration}</div>
+                                </td>
+                                <td>${b.startDate} to ${b.endDate} (${b.totalDays}d)</td>
+                                <td><strong>₹${b.totalAmount}</strong></td>
+                                <td><span class="status-pill ${statusClass}">${b.status}</span></td>
+                            </tr>
+                        `;
+                    }).join('');
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById('bookingsTableBody').innerHTML = '<tr><td colspan="6" class="no-data">Failed to load bookings.</td></tr>';
+                });
+        }
+    </script>
+</body>
+</html>
