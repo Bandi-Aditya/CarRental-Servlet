@@ -39,5 +39,18 @@
   </dependencies>
   <build>
     <finalName>CarRental</finalName>
+    <plugins>
+        <!-- Embedded Tomcat Plugin to run directly inside the IDE -->
+        <plugin>
+            <groupId>org.apache.tomcat.maven</groupId>
+            <artifactId>tomcat7-maven-plugin</artifactId>
+            <version>2.2</version>
+            <configuration>
+                <path>/</path>
+                <port>8082</port>
+            </configuration>
+        </plugin>
+    </plugins>
   </build>
 </project>
+
